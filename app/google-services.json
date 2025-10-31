@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "411943269327",
+    "project_id": "kittenfocus",
+    "storage_bucket": "kittenfocus.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:411943269327:android:5b5b1b2ae88b16a2d898ba",
+        "android_client_info": {
+          "package_name": "com.example.cats_v_2"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAn9W8RkAtkCzwmcdV0jG6fMQnOBvyWJA0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

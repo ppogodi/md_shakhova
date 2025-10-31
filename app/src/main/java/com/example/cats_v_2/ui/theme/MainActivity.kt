@@ -1,4 +1,4 @@
-package com.example.cats_v_2
+package com.example.cats_v_2.ui.theme
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -21,7 +21,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.cats_v_2.ui.theme.Cats_v_2Theme
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.material3.LinearProgressIndicator
@@ -38,7 +37,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.cats_v_2.viewmodel.UserViewModel
+import com.example.cats_v_2.ui.theme.AuthScreen
+import androidx.compose.runtime.collectAsState
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,33 +48,43 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             Cats_v_2Theme {
-                var currentScreen by remember { mutableStateOf("setup") }
+                val userViewModel: UserViewModel = viewModel()
+                val isLoggedIn by userViewModel.isLoggedIn.collectAsState()
 
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    when (currentScreen) {
-                        "setup" -> SetupScreen(
-                            modifier = Modifier.padding(innerPadding),
-                            onStartClicked = {
-                                currentScreen = "main"
-                                println("🚀 Переходим на главный экран!")
-                            }
-                        )
-                        "main" -> MainScreen(
-                            modifier = Modifier.padding(innerPadding),
-                            onCollectionClicked = {
-                                currentScreen = "collection"
-                            }
-                        )
-                        "collection" -> CollectionScreen(
-                            modifier = Modifier.padding(innerPadding),
-                            onBackClicked = {
-                                currentScreen = "main"
-                            }
-                        )
-                        else -> SetupScreen(
-                            modifier = Modifier.padding(innerPadding),
-                            onStartClicked = { currentScreen = "main" }
-                        )
+                if (!isLoggedIn) {
+                    AuthScreen(
+                        onAuthSuccess = { /* Авторизация прошла успешно */ }
+                    )
+                } else {
+                    // логика приложения
+                    var currentScreen by remember { mutableStateOf("setup") }
+
+                    Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                        when (currentScreen) {
+                            "setup" -> SetupScreen(
+                                modifier = Modifier.padding(innerPadding),
+                                onStartClicked = {
+                                    currentScreen = "main"
+                                    println("🚀 Переходим на главный экран!")
+                                }
+                            )
+                            "main" -> MainScreen(
+                                modifier = Modifier.padding(innerPadding),
+                                onCollectionClicked = {
+                                    currentScreen = "collection"
+                                }
+                            )
+                            "collection" -> CollectionScreen(
+                                modifier = Modifier.padding(innerPadding),
+                                onBackClicked = {
+                                    currentScreen = "main"
+                                }
+                            )
+                            else -> SetupScreen(
+                                modifier = Modifier.padding(innerPadding),
+                                onStartClicked = { currentScreen = "main" }
+                            )
+                        }
                     }
                 }
             }
@@ -183,7 +195,6 @@ fun SetupScreenPreview() {
         SetupScreen(onStartClicked = {})
     }
 }
-// Добавьте этот код в конец MainActivity.kt (после SetupScreen)
 
 @Composable
 fun MainScreen(
@@ -267,6 +278,7 @@ fun MainScreenPreview() {
         MainScreen(onCollectionClicked = {})
     }
 }
+
 @Composable
 fun CollectionScreen(
     modifier: Modifier = Modifier,
